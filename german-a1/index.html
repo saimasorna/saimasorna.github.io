@@ -18,6 +18,10 @@
 
 .phrase-tools{display:flex;align-items:center;gap:5px;flex-shrink:0}.star-btn{width:40px;height:40px;flex-shrink:0;display:inline-grid;place-items:center;border:1px solid #d8e3db;border-radius:10px;background:#fbfdfb;color:#6b8075;font-size:26px;line-height:1;font-weight:550;padding:0}.star-btn:hover{background:#fff5dd;color:#a66a10}.star-btn.starred{background:#fff3d5;border-color:#eac57a;color:#b27515}.star-btn:active{transform:scale(.95)}.starred-review{margin-bottom:13px;border-color:#e5d6b3}.starred-title{display:flex;justify-content:space-between;gap:10px;align-items:center}.starred-title h2{margin-bottom:0}.starred-review p{margin:8px 0 10px}.starred-review .pill{background:#fff2d5;color:#815818}.quiz-kind-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.quiz-kind-row .kind{margin:0}.star-practice-small{font-size:13px;padding:10px 13px;white-space:nowrap}.vocab-card .phrase-tools{flex-shrink:0;min-width:unset}.speech-line .phrase-tools{flex-shrink:0}.book-list .vocab-card>div:first-child{flex:1}
 @media(max-width:780px){.star-btn{width:44px;height:44px;font-size:27px}.phrase-tools{gap:5px}.phrase-tools .sound{width:40px;height:40px}.vocab-card{gap:6px}.star-practice-small{font-size:12px;padding:9px 10px}.quiz-kind-row .star-btn{width:42px;height:42px}.word-section .vocab-card .de{overflow-wrap:anywhere}.toolbar select{max-width:144px}}
+
+/* Compact day-specific conversations, with optional active speaking recall. */
+.conversation-controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}.conversation-controls button{font-size:14px;padding:10px 13px}.conversation-controls .control-on{border-color:#87b29b;background:#dcece3;color:var(--forest)}.roleplay-hint{font-size:14px;color:var(--forest);background:#edf5ef;border-radius:10px;padding:10px 12px;margin:0 0 12px}.micro-scene-list{display:grid;gap:11px}.mini-scene{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:white}.mini-scene-head{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f0f5f1;padding:10px 13px;border-bottom:1px solid var(--line)}.mini-scene-head h3{font-size:15px;font-weight:800;color:var(--forest);letter-spacing:-.1px;margin:0}.scene-play{background:transparent;color:var(--forest);font-weight:750;white-space:nowrap;font-size:13px;padding:6px 4px}.scene-play:hover{text-decoration:underline}.mini-scene-lines{padding:2px 12px}.mini-line{display:flex;align-items:center;padding:11px 0;gap:10px}.mini-line+.mini-line{border-top:1px solid #e8eee9}.speaker-label{display:grid;place-items:center;flex-shrink:0;width:24px;height:24px;border-radius:50%;font-size:11px;font-weight:850;background:#e3eee6;color:var(--forest)}.speaker-b{background:#fff2d8;color:#815818}.mini-line-text{min-width:0;flex:1}.mini-line-text strong{display:block;font-size:16px;line-height:1.45;overflow-wrap:anywhere}.mini-english{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:3px}.mini-line .phrase-tools{gap:4px}.mini-line .phrase-tools .sound,.mini-line .star-btn{width:36px;height:36px}.mini-line .star-btn{font-size:23px}.try-reply{background:#fffdf3}.your-turn{font-size:13px;color:#805d25;font-weight:800}.try-reply .mini-line-text p{font-size:14px;color:var(--ink);margin:3px 0 8px}.reveal-reply{font-size:13px;padding:8px 11px}.mini-line.try-reply{align-items:flex-start}.try-reply .speaker-label{margin-top:3px}
+@media(max-width:780px){.micro-dialogues .writing-head h2{font-size:20px}.conversation-controls{margin:10px 0 12px}.conversation-controls button{padding:9px 11px;font-size:13px}.mini-scene-head{padding:8px 10px;gap:5px}.mini-scene-head h3{font-size:14px}.mini-scene-lines{padding:0 8px}.mini-line{gap:6px;padding:10px 0}.speaker-label{width:19px;height:19px;font-size:10px}.mini-line-text strong{font-size:15px;line-height:1.4}.mini-english{font-size:12px}.mini-line .phrase-tools{gap:3px}.mini-line .phrase-tools .sound,.mini-line .star-btn{width:35px;height:42px}.mini-line .star-btn{font-size:25px}.roleplay-hint{font-size:13px}.scene-play{font-size:12px}}
 </style></head>
 <body><div class="shell"><aside class="side"><div class="brand"><div class="brand-mark">D.</div><div><strong>Deutsch in 45</strong><small>DEIN WEG NACH A1</small></div></div><nav class="nav" id="desktop-nav"></nav><div class="side-bottom"><strong>Kleine Schritte, große Ziele.</strong>Small steps, big goals.<br>10–20 minutes is enough to build a habit.</div></aside><main class="main" id="main"></main></div><nav class="mobile-nav" id="mobile-nav"></nav><div id="toast" class="toast hide" role="status"></div>
 <script>
@@ -563,6 +567,154 @@ const FREE_WRITING = [
 
 </script>
 <script>
+// Two original, compact, day-specific exchanges. Each exchange has a prompt and a natural reply.
+// German | English. An optional fourth field gives accepted equivalent German replies for quiz grading.
+const MICRO_RAW = [
+[
+["Meeting a new neighbor","Hallo! Ich heiße Lea. Und du?|Hello! My name is Lea. And you?","Hallo! Ich heiße Saima.|Hello! My name is Saima.","Ich heiße Saima.|Hallo, mein Name ist Saima."],
+["At university reception","Guten Morgen! Wie heißen Sie?|Good morning! What is your name?","Guten Morgen! Ich heiße Saima.|Good morning! My name is Saima.","Guten Morgen! Mein Name ist Saima."]
+],[
+["Meeting a classmate","Woher kommst du?|Where are you from?","Ich komme aus Bangladesch.|I come from Bangladesh."],
+["First day of a course","Sprechen Sie Deutsch?|Do you speak German? (formal)","Ein bisschen. Ich spreche Englisch.|A little. I speak English.","Ich spreche ein bisschen Deutsch und Englisch."]
+],[
+["At the reception desk","Wie schreibt man Ihren Namen?|How do you spell your name?","S-A-I-M-A.|S-A-I-M-A."],
+["When you miss a word","Das ist das Formular.|This is the form.","Wie bitte? Noch einmal, bitte.|Pardon? Once again, please.","Wie bitte? Bitte noch einmal.|Noch einmal, bitte."]
+],[
+["Getting a room number","Wie ist die Zimmernummer?|What is the room number?","Zimmer zwölf.|Room twelve.","Zimmer 12.|Es ist Zimmer zwölf."],
+["Exchanging phone numbers","Wie ist Ihre Nummer?|What is your number?","Null, zwei, sieben, fünf.|Zero, two, seven, five.","0275|0, 2, 7, 5"]
+],[
+["Introducing a colleague","Wer ist das?|Who is that?","Das ist meine Professorin.|That is my professor."],
+["At a friend's home","Ist das dein Bruder?|Is that your brother?","Ja, das ist mein Bruder.|Yes, that is my brother.","Ja, das ist er."]
+],[
+["Meeting another student","Wo wohnst du?|Where do you live?","Ich wohne in Penang.|I live in Penang.","Ich lebe in Penang."],
+["At the residence","Wohnen Sie hier?|Do you live here? (formal)","Ja, ich wohne hier.|Yes, I live here.","Ja, ich lebe hier."]
+],[
+["Greeting your professor","Guten Tag! Wie geht es Ihnen?|Good day! How are you?","Danke, gut. Und Ihnen?|Fine, thanks. And you?","Mir geht es gut, danke. Und Ihnen?"],
+["Leaving class","Bis morgen, Saima!|See you tomorrow, Saima!","Tschüss! Bis morgen!|Bye! See you tomorrow!","Bis morgen!|Bis morgen, tschüss!"]
+],[
+["A study break","Was machst du?|What are you doing?","Ich lerne Deutsch.|I am learning German."],
+["Talking about work","Arbeiten Sie heute?|Are you working today? (formal)","Ja, ich arbeite heute.|Yes, I'm working today.","Ja, heute arbeite ich."]
+],[
+["Arranging a coffee","Hast du am Montag Zeit?|Do you have time on Monday?","Ja, um zehn Uhr.|Yes, at ten o'clock.","Ja, um 10 Uhr."],
+["Finding the class time","Um wie viel Uhr beginnt der Kurs?|What time does the course start?","Um halb zehn.|At half past nine.","Um neun Uhr dreißig.|Um 9:30 Uhr."]
+],[
+["Borrowing a pen","Hast du einen Stift?|Do you have a pen?","Ja, hier bitte.|Yes, here you are.","Ja, bitte."]
+,["At the lost-property desk","Haben Sie einen Schlüssel?|Do you have a key? (formal)","Ja, ich habe einen Schlüssel.|Yes, I have a key.","Ja, ich habe einen."]
+],[
+["At a bakery","Was möchten Sie?|What would you like?","Ein Brot, bitte.|A loaf of bread, please.","Ich möchte ein Brot, bitte.|Ich möchte bitte ein Brot."],
+["At a café","Möchten Sie Milch?|Would you like milk?","Nein, danke. Einen Tee, bitte.|No, thanks. A tea, please.","Nein, danke. Ich möchte einen Tee."]
+],[
+["At the market","Wie viel kostet das?|How much does that cost?","Das kostet fünf Euro.|That costs five euros.","Es kostet fünf Euro.|Fünf Euro.|5 Euro"]
+,["Choosing something affordable","Kostet das Buch vierzig Euro?|Does the book cost forty euros?","Nein, zwanzig Euro.|No, twenty euros.","Nein, er kostet zwanzig Euro.|Nein, 20 Euro."]
+],[
+["Paying for a meal","Bar oder mit Karte?|Cash or by card?","Mit Karte, bitte.|By card, please.","Ich zahle mit Karte, bitte."]
+,["Inviting a friend","Hast du morgen Zeit für einen Kaffee?|Do you have time tomorrow for a coffee?","Ja, um drei Uhr.|Yes, at three o'clock.","Ja, um 15 Uhr."]
+],[
+["Looking at a photograph","Ist das deine Mutter?|Is that your mother?","Ja, das ist meine Mutter.|Yes, that is my mother.","Ja, das ist sie."]
+,["Talking about family","Hast du Geschwister?|Do you have siblings?","Ja, ich habe einen Bruder.|Yes, I have a brother.","Ja, ich habe einen."]
+],[
+["An invitation","Hast du heute Zeit?|Do you have time today?","Nein, ich habe keine Zeit.|No, I don't have time.","Heute habe ich keine Zeit."]
+,["At a café","Trinkst du Kaffee?|Do you drink coffee?","Nein, ich trinke keinen Kaffee.|No, I don't drink coffee.","Nein, ich trinke keinen."]
+],[
+["Buying fruit","Was brauchen Sie?|What do you need?","Zwei Äpfel, bitte.|Two apples, please.","Ich brauche zwei Äpfel.|Ich möchte zwei Äpfel, bitte."]
+,["Looking for eggs","Haben Sie frische Eier?|Do you have fresh eggs?","Ja, hier sind die Eier.|Yes, here are the eggs.","Ja, hier bitte."]
+],[
+["Breakfast with a roommate","Was isst du gern?|What do you like eating?","Ich esse gern Brot.|I like eating bread.","Ich esse gerne Brot."]
+,["Choosing a drink","Möchtest du Kaffee oder Tee?|Would you like coffee or tea?","Ich trinke lieber Tee.|I prefer drinking tea.","Lieber Tee, bitte."]
+],[
+["Planning your morning","Wann stehst du auf?|When do you get up?","Ich stehe um sieben Uhr auf.|I get up at seven o'clock.","Um sieben Uhr stehe ich auf."]
+,["Before class","Wann fängt der Kurs an?|When does the course start?","Er fängt um neun Uhr an.|It starts at nine o'clock.","Der Kurs fängt um neun Uhr an.|Um neun Uhr."]
+],[
+["At the weekend","Was machst du am Wochenende?|What do you do at the weekend?","Ich gehe gern spazieren.|I like going for walks.","Ich gehe gerne spazieren."]
+,["Talking about hobbies","Hörst du oft Musik?|Do you often listen to music?","Ja, ich höre jeden Tag Musik.|Yes, I listen to music every day.","Ja, jeden Tag höre ich Musik."]
+],[
+["After studying","Hast du Hunger?|Are you hungry?","Ja, ich habe Hunger.|Yes, I'm hungry."]
+,["Making plans","Gehen wir heute einkaufen?|Shall we go shopping today?","Nein, ich habe heute keine Zeit.|No, I don't have time today.","Nein, heute habe ich keine Zeit."]
+],[
+["Asking for directions","Entschuldigung, wo ist der Bahnhof?|Excuse me, where is the station?","Gehen Sie geradeaus und dann links.|Go straight ahead and then left."]
+,["Buying a ticket","Wohin möchten Sie fahren?|Where would you like to travel?","Nach Augsburg, bitte.|To Augsburg, please.","Ich möchte nach Augsburg fahren.|Eine Fahrkarte nach Augsburg, bitte."]
+],[
+["Asking a passer-by","Entschuldigung, können Sie mir helfen?|Excuse me, can you help me?","Ja, natürlich.|Yes, of course.","Ja, gern.|Natürlich."]
+,["Before a seminar","Kannst du heute kommen?|Can you come today?","Nein, ich muss arbeiten.|No, I have to work.","Nein, heute muss ich arbeiten."]
+],[
+["Finding your keys","Wo ist mein Schlüssel?|Where is my key?","Er liegt auf dem Tisch.|It's lying on the table.","Der Schlüssel liegt auf dem Tisch.|Auf dem Tisch."]
+,["Showing your room","Wo ist das Bett?|Where is the bed?","Das Bett steht im Zimmer.|The bed is in the room.","Es steht im Zimmer.|Im Zimmer."]
+],[
+["Checking into the residence","Guten Tag! Ich möchte einziehen.|Hello! I would like to move in.","Hier ist Ihr Schlüssel.|Here is your key."]
+,["Asking about the internet","Gibt es hier WLAN?|Is there Wi-Fi here?","Ja, im Zimmer.|Yes, in the room.","Ja, es gibt WLAN im Zimmer."]
+],[
+["Finding the university","Wie komme ich zur Universität?|How do I get to the university?","Mit der Straßenbahn.|By tram.","Sie können mit der Straßenbahn fahren."]
+,["Meeting before lunch","Wohin gehst du?|Where are you going?","Ich gehe in die Mensa.|I'm going to the university canteen.","Ich gehe zur Mensa.|In die Mensa."]
+],[
+["At the tram stop","Ist die Universität weit?|Is the university far away?","Nein, sie ist in der Nähe.|No, it's nearby.","Nein, die Universität ist in der Nähe."]
+,["Arriving at the dorm","Ich suche das Wohnheim.|I'm looking for the student residence.","Gehen Sie nach rechts.|Go right.","Gehen Sie rechts."]
+],[
+["Meeting a new colleague","Was studieren Sie?|What do you study?","Ich studiere Soziologie.|I study sociology."]
+,["At the research office","Woran arbeiten Sie?|What are you working on?","Ich arbeite an einem Projekt.|I'm working on a project."]
+],[
+["Scheduling a meeting","Passt Ihnen Dienstag um zehn?|Does Tuesday at ten work for you?","Ja, das passt mir gut.|Yes, that works well for me.","Ja, Dienstag passt mir gut.|Ja, das passt."]
+,["Rescheduling politely","Können Sie morgen kommen?|Can you come tomorrow?","Leider nicht. Passt Ihnen Freitag?|Unfortunately not. Does Friday work for you?","Leider kann ich morgen nicht kommen. Passt Ihnen Freitag?"]
+],[
+["Getting dressed for winter","Wie ist das Wetter?|What is the weather like?","Es ist kalt und windig.|It is cold and windy."]
+,["Trying on clothes","Passt die Jacke?|Does the jacket fit?","Nein, sie ist zu groß.|No, it's too big.","Nein, die Jacke ist zu groß."]
+],[
+["At a doctor's reception","Was fehlt Ihnen?|What's wrong? (formal)","Ich habe Kopfschmerzen.|I have a headache."]
+,["Seeing a doctor","Brauchen Sie einen Termin?|Do you need an appointment?","Ja, morgen, wenn möglich.|Yes, tomorrow if possible.","Ja, ich brauche morgen einen Termin."]
+],[
+["Filling in a form","Wie ist Ihr Nachname?|What is your surname?","Mein Nachname ist Sorna.|My surname is Sorna.","Sorna."]
+,["Submitting a form","Wo soll ich unterschreiben?|Where should I sign?","Bitte hier unterschreiben.|Please sign here.","Unterschreiben Sie bitte hier.|Hier, bitte."]
+],[
+["At a seminar","Verstehen Sie das?|Do you understand that?","Nein. Können Sie das bitte erklären?|No. Can you please explain that?","Nein, könnten Sie das bitte erklären?|Nein, können Sie das erklären, bitte?"]
+,["At the university office","Was brauchen Sie?|What do you need?","Ich brauche Hilfe mit dem Formular.|I need help with the form.","Ich brauche Hilfe beim Formular."]
+],[
+["Meeting a friend","Wo warst du gestern?|Where were you yesterday?","Ich war zu Hause.|I was at home."]
+,["Talking about yesterday","Hattest du gestern Zeit?|Did you have time yesterday?","Nein, ich hatte keine Zeit.|No, I had no time.","Nein, gestern hatte ich keine Zeit."]
+],[
+["Catching up with a colleague","Was hast du gestern gemacht?|What did you do yesterday?","Ich habe Deutsch gelernt.|I studied German."]
+,["Chatting at lunch","Hast du schon gegessen?|Have you eaten already?","Ja, ich habe Brot gegessen.|Yes, I ate bread.","Ja, ich habe schon gegessen."]
+],[
+["After travelling","Wann bist du angekommen?|When did you arrive?","Ich bin gestern Abend angekommen.|I arrived yesterday evening.","Gestern Abend bin ich angekommen."]
+,["Talking about travel","Bist du mit dem Zug gefahren?|Did you travel by train?","Ja, ich bin mit dem Zug gefahren.|Yes, I travelled by train.","Ja, mit dem Zug."]
+],[
+["Texting a friend","Hallo! Hast du morgen Zeit?|Hi! Do you have time tomorrow?","Leider kann ich morgen nicht kommen.|Unfortunately, I can't come tomorrow.","Morgen kann ich leider nicht kommen."]
+,["Short message to your supervisor","Passt Ihnen Freitag um zehn?|Does Friday at ten work for you?","Ja, vielen Dank. Bis Freitag!|Yes, many thanks. See you Friday!","Ja, vielen Dank! Bis Freitag."]
+],[
+["Choosing a route","Ist der Zug schneller als der Bus?|Is the train faster than the bus?","Ja, der Zug ist schneller.|Yes, the train is faster.","Ja, er ist schneller."]
+,["Shopping for a coat","Ist diese Jacke günstiger?|Is this jacket cheaper?","Ja, sie ist billiger.|Yes, it's cheaper.","Ja, diese Jacke ist günstiger."]
+],[
+["Explaining a preference","Trinkst du Tee oder Kaffee?|Do you drink tea or coffee?","Ich mag Tee, aber ich mag keinen Kaffee.|I like tea, but I don't like coffee.","Ich mag Tee, aber keinen Kaffee."]
+,["Explaining your German study","Warum lernst du Deutsch?|Why are you learning German?","Ich lerne Deutsch, denn ich gehe nach Deutschland.|I'm learning German because I'm going to Germany.","Ich lerne Deutsch, denn ich wohne bald in Deutschland."]
+],[
+["Telling a weekend story","Was hast du am Wochenende gemacht?|What did you do at the weekend?","Zuerst habe ich eingekauft. Danach habe ich gekocht.|First I shopped. Then I cooked."]
+,["After a short trip","Wo warst du am Samstag?|Where were you on Saturday?","Ich bin nach München gefahren.|I travelled to Munich.","Ich war in München."]
+],[
+["Tidying up","Wo ist das Glas?|Where is the glass?","Es steht auf dem Tisch.|It's on the table.","Das Glas steht auf dem Tisch."]
+,["Asking someone to wait","Entschuldigung, ich habe eine Frage.|Excuse me, I have a question.","Warten Sie bitte einen Moment.|Please wait a moment.","Bitte warten Sie einen Moment."]
+],[
+["At the library door","Ist die Bibliothek heute geöffnet?|Is the library open today?","Nein, heute ist sie geschlossen.|No, it's closed today.","Nein, sie ist heute geschlossen."]
+,["Reading a sign","Darf ich hier rauchen?|May I smoke here?","Nein, Rauchen ist verboten.|No, smoking is prohibited.","Nein, hier darf man nicht rauchen."]
+],[
+["Understanding a station announcement","Von welchem Gleis fährt der Zug?|From which track does the train depart?","Von Gleis drei.|From track three.","Von Gleis 3."]
+,["Asking about a delay","Kommt der Bus pünktlich?|Is the bus arriving on time?","Nein, er hat zehn Minuten Verspätung.|No, it's ten minutes late.","Nein, der Bus hat zehn Minuten Verspätung."]
+],[
+["Replying to an invitation","Möchtest du am Samstag mitkommen?|Would you like to come along on Saturday?","Ja, ich komme gern.|Yes, I'd love to come.","Ja, sehr gern.|Ja, ich komme gerne."]
+,["Confirming a meeting place","Wo treffen wir uns?|Where are we meeting?","Vor der Bibliothek, um zwei Uhr.|In front of the library at two o'clock.","Um zwei Uhr vor der Bibliothek.|Vor der Bibliothek um zwei Uhr."]
+],[
+["First meeting at university","Erzählen Sie bitte etwas über sich.|Please tell us a little about yourself.","Ich bin Doktorandin und komme aus Bangladesch.|I am a doctoral student and come from Bangladesh.","Ich komme aus Bangladesch und bin Doktorandin."]
+,["Making a polite request","Was brauchen Sie?|What do you need?","Können Sie mir bitte einen Stift geben?|Could you please give me a pen?","Können Sie mir einen Stift geben, bitte?|Könnten Sie mir bitte einen Stift geben?"]
+],[
+["Registering at university","Was muss ich mitbringen?|What must I bring?","Bitte bringen Sie Ihren Ausweis mit.|Please bring your ID.","Bringen Sie bitte Ihren Ausweis mit."]
+,["At a hotel or hostel","Guten Tag! Haben Sie eine Reservierung?|Hello! Do you have a reservation?","Ja, auf den Namen Sorna.|Yes, in the name Sorna.","Ja, ich habe eine Reservierung."]
+]
+];
+const MICRO = MICRO_RAW.map((day,di)=>day.map((row,si)=>{
+ const [title,prompt,response,variants]=row;
+ const make=(line,li)=>{let [de,en]=line.split('|');return {de,en,id:'micro-'+(di+1)+'-'+si+'-'+li,day:di+1}};
+ return {title,lines:[make(prompt,0),{...make(response,1),answers:[response.split('|')[0],...(variants?variants.split('|'):[])]}]};
+}));
+
+</script>
+<script>
 'use strict';
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)], esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const key='deutsch45-v1';const fresh=()=>({completed:{},cards:{},days:{},duration:15,practiced:{},attempts:0,writes:{},writing:{},lessonSteps:{},listened:{},stars:{}});let state;
@@ -573,13 +725,14 @@ const dayKey=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,
 const catalog=DAYS.flatMap(d=>d.cards.map(c=>({...c,day:d.id}))), byId=new Map(catalog.map(c=>[c.id,c]));
 const extraCatalog=DAYS.flatMap(d=>[
  ...d.dialogue.map((c,i)=>({...c,day:d.id,id:'dialogue-'+d.id+'-'+i})),
+ ...MICRO[d.id-1].flatMap(scene=>scene.lines),
  ...WRITING[d.id-1].prompts.map(t=>({id:'write-'+d.id+'-'+t.id,de:t.answers[0],en:t.prompt,answers:t.answers,day:d.id}))
 ]);
 const studyCatalog=[...catalog,...extraCatalog],studyById=new Map(studyCatalog.map(c=>[c.id,c]));
 const isStarred=id=>!!state.stars?.[id],starredCards=()=>studyCatalog.filter(c=>isStarred(c.id));
 
 const chapters=[{name:'Erste Schritte',en:'First steps · introductions & numbers',end:7},{name:'Alltag',en:'Everyday life · time, food & shopping',end:13},{name:'Mein Leben',en:'My life · family, routines & preferences',end:20},{name:'Ankommen',en:'Arrival · transport & accommodation',end:26},{name:'Studieren & Leben',en:'University, appointments & everyday needs',end:32},{name:'Erzählen',en:'Tell your story · past tense & messages',end:39},{name:'A1 Herausforderung',en:'Four skills · final practice',end:45}];
-let page='home',current=1,lessonTab='learn',quiz=null,bookFilter='all',bookQuery='',toastTimer,showTranslations=false,writingIndex=0,freeModel=false;
+let page='home',current=1,lessonTab='learn',quiz=null,bookFilter='all',bookQuery='',toastTimer,showTranslations=false,writingIndex=0,freeModel=false,roleplayMode=false,revealedReplies={};
 const navItems=[['home','⌂','Today'],['journey','▦','Journey'],['review','↻','Review'],['book','▤','Phrasebook'],['settings','⚙','Progress']];
 const completed=()=>Object.keys(state.completed).length,nextDay=()=>DAYS.find(d=>!state.completed[d.id])?.id||45,dueCards=()=>studyCatalog.filter(c=>state.cards[c.id]&&state.cards[c.id].due<=dayKey()),learned=()=>Object.keys(state.cards).filter(id=>studyById.has(id)).length,mastered=()=>Object.values(state.cards).filter(x=>x.level>=3).length;
 function streak(){let d=new Date(),n=0;if(!state.practiced[dayKey(d)])d.setDate(d.getDate()-1);while(state.practiced[dayKey(d)]){n++;d.setDate(d.getDate()-1)}return n}
@@ -592,7 +745,7 @@ function go(p){if(page==='quiz'&&quiz&&quiz.pos<quiz.qs.length&&p!=='quiz'&&!con
 function openDay(id){
  current=+id;lessonTab=state.completed[current]?'learn':(state.lessonSteps[current]||'learn');
  if(lessonTab==='write')lessonTab='challenge';if(!['learn','dialogue','challenge'].includes(lessonTab))lessonTab='learn';
- showTranslations=false;freeModel=false;writingIndex=firstWriteIndex(current);page='lesson';render();window.scrollTo(0,0)
+ showTranslations=false;roleplayMode=false;revealedReplies={};freeModel=false;writingIndex=firstWriteIndex(current);page='lesson';render();window.scrollTo(0,0)
 }
 function render(){document.body?.classList.toggle('focused',page==='lesson'||page==='quiz'||page==='finish');renderNav();$('#main').innerHTML=(page==='lesson'||page==='quiz'||page==='finish'?'':headerMarkup())+({home:home,journey:journey,lesson:lesson,quiz:quizView,finish:finish,review:review,book:book,settings:settings}[page]||home)();wire()}
 function road(){
@@ -638,11 +791,30 @@ function firstWriteIndex(id){let tasks=writingDeck(id),r=writingRecords(id),i=ta
 function setStep(step){if(step==='write')step='challenge';if(!['learn','dialogue','challenge'].includes(step))return;lessonTab=step;state.lessonSteps[current]=step;if(step==='dialogue')state.listened[current]=true;save();render();window.scrollTo(0,0)}
 function writingNorm(t){return String(t??'').toLowerCase().normalize('NFC').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[.!?,;:…“”„"'()]/g,' ').replace(/\s+/g,' ').trim()}
 function spellingNorm(t){return String(t??'').normalize('NFC').replace(/\s+/g,' ').trim()}
+
+function conversationScenes(d){
+ let original=[];for(let i=0;i<d.dialogue.length;i+=2){
+  original.push({id:'lesson-'+d.id+'-'+i,title:i===0?'Lesson conversation':'One more exchange',lines:d.dialogue.slice(i,i+2).map((c,j)=>({...c,id:'dialogue-'+d.id+'-'+(i+j),day:d.id}))});
+ }
+ return [...original,...MICRO[d.id-1].map((x,i)=>({...x,id:'scene-'+d.id+'-'+i}))];
+}
+function conversationCard(scene){
+ let hidden=roleplayMode&&!revealedReplies[scene.id],playLines=hidden?scene.lines.slice(0,1):scene.lines;
+ return '<article class="mini-scene"><div class="mini-scene-head"><h3>'+esc(scene.title)+'</h3><button class="scene-play" data-speak="'+esc(playLines.map(x=>x.de).join(' … '))+'">◖)) '+(hidden?'Prompt':'Play')+'</button></div><div class="mini-scene-lines">'+scene.lines.map((line,i)=>{
+  let replyHidden=hidden&&i===scene.lines.length-1&&i>0;
+  if(replyHidden)return '<div class="mini-line try-reply"><span class="speaker-label">B</span><div class="mini-line-text"><div class="your-turn">Your turn</div><p>Say: '+esc(line.en)+'</p><button class="quiet reveal-reply" data-reveal-reply="'+esc(scene.id)+'">Reveal reply</button></div></div>';
+  return '<div class="mini-line"><span class="speaker-label '+(i%2?'speaker-b':'')+'">'+(i%2?'B':'A')+'</span><div class="mini-line-text"><strong lang="de">'+esc(line.de)+'</strong>'+(showTranslations?'<span class="mini-english">'+esc(line.en)+'</span>':'')+'</div>'+phraseTools(line)+'</div>'
+ }).join('')+'</div></article>'
+}
+function conversationLesson(d){
+ let scenes=conversationScenes(d);
+ return '<section class="card dialogue-card micro-dialogues"><div class="writing-head"><div><div class="micro">HÖREN & SPRECHEN</div><h2>Real-life conversations</h2></div><span class="pill">'+scenes.length+' exchanges</span></div><p>Listen, repeat, then try the reply yourself. Each situation uses today’s German.</p><div class="conversation-controls"><button class="quiet '+(showTranslations?'control-on':'')+'" id="toggle-trans" aria-pressed="'+showTranslations+'">'+(showTranslations?'Hide English':'Show English')+'</button><button class="secondary '+(roleplayMode?'control-on':'')+'" id="toggle-roleplay" aria-pressed="'+roleplayMode+'">'+(roleplayMode?'✓ Try a reply':'Try a reply')+'</button></div>'+(roleplayMode?'<div class="roleplay-hint">Listen to A. Say B’s reply aloud, then reveal the model.</div>':'')+'<div class="micro-scene-list">'+scenes.map(conversationCard).join('')+'</div></section>'
+}
 function lesson(){
  let d=DAYS[current-1],steps=[['learn','Learn'],['dialogue','Listen'],['challenge','Challenge']],idx=steps.findIndex(x=>x[0]===lessonTab);
  let bar='<div class="stepbar" aria-label="Daily lesson steps">'+steps.map(([id,label],i)=>'<button class="step '+(lessonTab===id?'active ':'')+(id==='challenge'&&state.completed[d.id]?'step-done':'')+'" '+(id==='challenge'?'data-start-quiz="1"':'data-step="'+id+'"')+' '+(lessonTab===id?'aria-current="step"':'')+'><span class="step-num">'+(id==='challenge'&&state.completed[d.id]?'✓':i+1)+'</span><span>'+label+'</span></button>').join('')+'</div>';
  let learn='<section class="card grammar-card"><div class="micro">TODAY’S GRAMMAR</div><h2>'+esc(d.topic)+'</h2><p>'+esc(d.grammar)+'</p></section><section class="card word-section"><div class="writing-head"><div><div class="micro">WORTSCHATZ</div><h2>Words & phrases</h2></div><span class="pill">'+d.cards.length+' items</span></div><p>Read, listen and say each phrase aloud. Learn nouns with their articles.</p><div class="vocab-grid">'+d.cards.map(c=>vocab(c)).join('')+'</div></section>';
- let dialogue='<section class="card dialogue-card"><div class="micro">HÖREN & SPRECHEN</div><h2>Real-life conversation</h2><p>Listen first. Read the German, then reveal the English if you need help.</p><div class="actions"><button class="primary" id="listen-all">◖)) Play conversation</button><button class="quiet" id="toggle-trans">'+(showTranslations?'Hide English':'Show English')+'</button></div><div class="dialogue">'+d.dialogue.map((x,i)=>'<div class="speech-line"><div><strong lang="de">'+esc(x.de)+'</strong>'+(showTranslations?'<span>'+esc(x.en)+'</span>':'')+'</div>'+phraseTools({...x,id:'dialogue-'+d.id+'-'+i})+'</div>').join('')+'</div><div class="tip"><b>Say it aloud</b>Repeat each German line. Try the conversation once without reading.</div></section>';
+ let dialogue=conversationLesson(d);
  let challenge='<section class="card challenge-card"><div class="micro">'+(d.checkpoint?'CUMULATIVE CHECKPOINT':'DAILY CHALLENGE')+'</div><h2>Test what you know</h2><p>Spell vocabulary, type full German sentences, complete grammar and write what you hear. Correct answers move straight to the next question; mistakes pause with explanations.</p><div class="challenge-status"><div><b>'+(state.days[d.id]?.best!=null?state.days[d.id].best+'%':'—')+'</b><span>Best score</span></div><div><b>70%</b><span>Pass target</span></div></div><h3>Choose your pace</h3>'+durationBtns()+'<p class="mini-note">'+(state.completed[d.id]?'You have already completed this day. Your previous score is preserved.':'Your previous progress is saved as you practise.')+'</p></section>';
  let content=lessonTab==='learn'?learn:lessonTab==='dialogue'?dialogue:challenge;
  return '<div class="lesson-focus"><div class="lesson-top"><button class="text-btn" data-page="home">‹ Today</button><span>Day '+d.id+' / 45</span><button class="text-btn" data-page="journey">Course map</button></div><div class="lesson-heading"><div><div class="micro">'+(d.checkpoint?'CHECKPOINT':'TAG '+d.id)+'</div><h1 lang="de">'+esc(d.title)+'</h1><p>'+esc(d.goal)+'</p></div>'+sound(d.title)+'</div>'+bar+'<div class="lesson-content">'+content+'</div><div class="lesson-bottom"><div class="lesson-bottom-inner">'+(idx>0?'<button class="quiet" data-step="'+steps[idx-1][0]+'">‹ '+steps[idx-1][1]+'</button>':'<button class="quiet" data-page="journey">Journey</button>')+(lessonTab==='learn'?'<button class="primary" data-step="dialogue">Next: Listen ›</button>':'<button class="primary" data-start-quiz="1">Start challenge</button>')+'</div></div></div>'
@@ -651,7 +823,7 @@ function shuffled(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor
 const pick=(arr,n)=>shuffled(arr).slice(0,n),uniq=a=>[...new Set(a)];
 function norm(s){return String(s??'').toLowerCase().normalize('NFC').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[.!?,;:…“”„"'()]/g,'').replace(/\s+/g,' ').trim()}
 function choices(answer,pool){let wrong=pick(uniq(pool.filter(x=>norm(x)!==norm(answer))),3);return shuffled([answer,...wrong])}
-function cardQuestion(c,mode,pool){let canType=!/[…/]/.test(c.de)&&c.de.length<70,words=c.de.replace(/[.!?]$/,'').split(/\s+/);if(mode==='order'&&words.length>=3&&words.length<=10&&!/[…/]/.test(c.de)){return {kind:'order',label:'Sentence building',prompt:c.en,answer:c.de,words:shuffled(words.map((w,i)=>({word:w,k:i}))),c,help:'Tap the German words in the correct order.'}}if(mode==='dictation'&&canType&&'speechSynthesis'in window)return {kind:'type',dictation:true,label:'Dictation',prompt:'Listen and write in German.',sound:c.de,answer:c.de,c,help:'Play the German audio, then type what you hear.'};if(mode==='type'&&canType)return {kind:'type',label:'Active recall',prompt:c.en,answer:c.de,c,help:'Type the German word or phrase. Include the article for nouns.'};if(mode==='listen'&&'speechSynthesis'in window)return {kind:'listen',label:'Listening',prompt:'What did you hear?',sound:c.de,answer:c.en,options:choices(c.en,pool.map(x=>x.en)),c,help:'Listen, then select the English meaning.'};if(mode==='reverse')return {kind:'mc',label:'German recall',prompt:c.en,answer:c.de,options:choices(c.de,pool.map(x=>x.de)),c,help:'Choose the German phrase.'};return {kind:'mc',label:'Meaning',prompt:c.de,answer:c.en,options:choices(c.en,pool.map(x=>x.en)),c,help:'Choose the meaning in English.',sound:c.de}}
+function cardQuestion(c,mode,pool){let canType=!/[…/]/.test(c.de)&&c.de.length<70,words=c.de.replace(/[.!?]$/,'').split(/\s+/);if(mode==='order'&&words.length>=3&&words.length<=10&&!/[…/]/.test(c.de)){return {kind:'order',label:'Sentence building',prompt:c.en,answer:c.de,words:shuffled(words.map((w,i)=>({word:w,k:i}))),c,help:'Tap the German words in the correct order.'}}if(mode==='dictation'&&canType&&'speechSynthesis'in window)return {kind:'type',dictation:true,label:'Dictation',prompt:'Listen and write in German.',sound:c.de,answer:c.de,c,help:'Play the German audio, then type what you hear.'};if(mode==='type'&&canType)return {kind:'type',label:'Active recall',prompt:c.en,answer:c.de,answers:c.answers,c,help:'Type the German word or phrase. Include the article for nouns.'};if(mode==='listen'&&'speechSynthesis'in window)return {kind:'listen',label:'Listening',prompt:'What did you hear?',sound:c.de,answer:c.en,options:choices(c.en,pool.map(x=>x.en)),c,help:'Listen, then select the English meaning.'};if(mode==='reverse')return {kind:'mc',label:'German recall',prompt:c.en,answer:c.de,options:choices(c.de,pool.map(x=>x.de)),c,help:'Choose the German phrase.'};return {kind:'mc',label:'Meaning',prompt:c.de,answer:c.en,options:choices(c.en,pool.map(x=>x.en)),c,help:'Choose the meaning in English.',sound:c.de}}
 function grammarQuestion(g,d){return d.id>3?{kind:'type',label:'Written grammar',prompt:g.q,answer:g.a,explanation:d.grammar,help:'Type the missing German word.'}:{kind:'mc',label:'Grammar in context',prompt:g.q,answer:g.a,options:shuffled([g.a,...g.wrong]),explanation:d.grammar,help:'Complete the German sentence.'}}
 function integratedWriting(task,day){
  const base={kind:'type',writingId:task.id,writingDay:day,answer:task.answers[0],answers:task.answers,explanation:task.note};
@@ -659,6 +831,11 @@ function integratedWriting(task,day){
   return 'speechSynthesis'in window?{...base,dictation:true,label:'Spelling from audio',prompt:'Listen and write in German.',sound:task.audio,help:'Play the audio, then type the German you hear.'}:{...base,label:'Spelling & recall',prompt:task.meaning,help:'Type the German word or sentence.'};
  }
  return {...base,label:task.kind==='grammar'?'Written grammar':'Write in German',prompt:task.prompt,help:task.kind==='grammar'?'Type the missing word.':'Type the complete German answer.'};
+}
+
+function conversationQuestion(scene,d){
+ let a=scene.lines[0],reply=scene.lines[1];
+ return {kind:'type',label:'Real-life reply · '+scene.title,prompt:a.de,help:'Reply in German: '+reply.en,answer:reply.de,answers:reply.answers||[reply.de],sound:a.de,c:reply,explanation:'This is a natural reply in this situation. '+d.grammar};
 }
 function setupQuiz(id,reviewMode=false){
  let d=DAYS[id-1],n=({10:10,15:14,20:19}[state.duration]||14),pool=catalog.filter(c=>c.day<=id),today=d.cards.map(c=>({...c,day:id})),due=dueCards(),qs=[];
@@ -668,7 +845,7 @@ function setupQuiz(id,reviewMode=false){
   qs=selected.map((c,i)=>cardQuestion(c,['type','dictation','type','order','listen'][i%5],catalog.filter(x=>x.day<=Math.max(c.day,nextDay()))));n=qs.length;
  }else{
   if(id===45)n=Math.max(n,20);
-  let w=writingDeck(id),guided=[...w.slice(0,3),w[3],w[5],...(n>=14?[w[4]]:[])].map(t=>integratedWriting(t,id));
+  let w=writingDeck(id),guided=[...w.slice(0,3),w[3],w[5],...(n>=14?[w[4]]:[])].map(t=>integratedWriting(t,id));guided.push(conversationQuestion(pick(MICRO[id-1],1)[0],d));
   let failed=[];for(let [oldId,items] of Object.entries(state.writing)){let day=+oldId;if(day>=id||day<Math.max(1,id-8))continue;for(let t of writingDeck(day)){let rec=items[t.id];if(rec?.checked&&!rec.correct)failed.push(integratedWriting(t,day))}}
   if(failed.length&&n>=14)guided.push(pick(failed,1)[0]);
   let reviewPool=d.checkpoint?pool.filter(c=>c.day<id):due.filter(c=>c.day<id),old=pick(reviewPool,Math.min(n>=14?(d.checkpoint?3:2):1,reviewPool.length));
@@ -709,10 +886,10 @@ function advance(){if(!quiz.answered){answerNow();return}if(quiz.pos+1===quiz.qs
 function finish(){if(!quiz)return '';let score=Math.round(quiz.score/quiz.qs.length*100),pass=score>=70,missed=quiz.history.filter(x=>!x.correct),d=DAYS[quiz.day-1];return '<div class="finish"><div class="finish-top"><div class="score">'+score+'%</div><h2>'+ (quiz.starred?'Starred practice complete':quiz.review?'Review complete':pass?'Geschafft! · You did it!':'Weiter üben! · Keep practicing')+'</h2><p>'+quiz.score+' of '+quiz.qs.length+' correct. '+(quiz.starred?'Your starred phrases stay saved until you unstar them. Your lesson progress is unchanged.':quiz.review?'Your review schedule has been updated.':pass?'Day '+d.id+' is complete. Keep going at your own pace.':'Review your mistakes and try again to complete this day.')+'</p></div><div class="card"><h2>'+ (missed.length?'Learn from your mistakes':'Alles richtig!')+'</h2>'+ (missed.length?missed.map(x=>'<div class="review-item"><div><b>'+esc(x.q.kind==='listen'?'Listening: '+x.q.sound:x.q.prompt)+'</b><small>Your answer: '+esc(x.answer||'Skipped')+'</small><div>Correct: <b style="display:inline">'+esc(x.q.answer)+'</b></div></div>'+(starForQuestion(x.q)?phraseTools(starForQuestion(x.q)):'')+'</div>').join(''):'<p>You answered every question correctly. Return tomorrow to make the words stick.</p>')+'<div class="actions"><button class="primary" id="finish-next">'+(quiz.starred?'Practice starred again':quiz.review?'Back to review':pass&&d.id<45?'Next lesson':pass?'Course overview':'Retry challenge')+'</button><button class="quiet" data-page="'+(quiz.starred?'review':'home')+'">'+(quiz.starred?'Back to review':'Home')+'</button></div></div></div>'}
 function review(){let due=dueCards(),seen=learned(),stars=starredCards();return '<div class="head"><div><h1>Wiederholen</h1><p>Build lasting memory, not just a good quiz score.</p></div></div><section class="card starred-review"><div class="starred-title"><h2>★ Starred phrases</h2><span class="pill">'+stars.length+'</span></div><p>'+(stars.length?'Practise your saved phrases anytime, even when they are not due.':'Tap ☆ beside a word, sentence or dialogue to save it here.')+'</p><div class="actions"><button class="primary" id="start-stars" '+(!stars.length?'disabled':'')+'>Practice starred</button><button class="quiet" data-stars-list="1">View saved phrases</button></div></section><div class="card"><h2>'+due.length+' cards due</h2><p>'+(due.length?'These are the cards you need to recall now. Incorrect answers return today; correct ones come back after 1, 3, 7, then 14 days.':seen?'Nothing is due yet. You can still practice your studied cards.':'Complete a lesson first. Your personal review queue will then appear here.')+'</p>'+durationBtns()+'<button class="primary" id="start-review" '+(!seen?'disabled':'')+'>'+(due.length?'Start due review':'Practice studied cards')+'</button></div><div class="stats"><div class="stat"><span class="stat-label">Practiced</span><strong>'+seen+'</strong></div><div class="stat"><span class="stat-label">Mastered</span><strong>'+mastered()+'</strong></div><div class="stat"><span class="stat-label">Due today</span><strong>'+due.length+'</strong></div></div><div class="section-title"><h2>Ready for recall</h2><span>'+due.length+' total</span></div>'+(due.length?'<div class="book-list">'+due.slice(0,60).map(c=>vocab(c,'<div class="book-meta">Tag '+c.day+' · '+(state.cards[c.id].level===0?'Needs practice':'Review due')+'</div>')).join('')+'</div>':'<div class="empty">Your review queue is clear.</div>')}
 function book(){let q=bookQuery.toLowerCase().trim(),list=(bookFilter==='starred'?starredCards():catalog).filter(c=>(bookFilter==='starred'||bookFilter==='all'||bookFilter==='studied'&&state.cards[c.id]||String(c.day)===bookFilter)&&(!q||(c.de+' '+c.en).toLowerCase().includes(q)));return '<div class="head"><div><h1>Wortschatz</h1><p>Search every German phrase, listen to pronunciation, and revisit any topic.</p></div></div><div class="toolbar"><input type="search" id="book-search" value="'+esc(bookQuery)+'" placeholder="Search German or English…" aria-label="Search phrasebook"><select id="book-filter" aria-label="Filter lessons"><option value="all">All lessons</option><option id="star-filter-option" value="starred" '+(bookFilter==='starred'?'selected':'')+'>★ Starred ('+starredCards().length+')</option><option value="studied" '+(bookFilter==='studied'?'selected':'')+'>Practiced</option>'+DAYS.map(d=>'<option value="'+d.id+'" '+(bookFilter===String(d.id)?'selected':'')+'>Tag '+d.id+'</option>').join('')+'</select></div><div class="section-title"><h2>'+list.length+' '+(bookFilter==='starred'?'starred phrases':'phrases')+'</h2>'+(bookFilter==='starred'&&starredCards().length?'<button class="primary star-practice-small" id="start-stars">Practice starred</button>':'')+'</div><div id="book-list" class="book-list">'+(list.length?list.map(c=>vocab(c,'<div class="book-meta">Tag '+c.day+' · '+esc(DAYS[c.day-1].topic)+(state.cards[c.id]?.level>=3?' · Mastered':'')+'</div>')).join(''):'<div class="empty">'+(bookFilter==='starred'&&!starredCards().length?'No starred phrases yet. Tap ☆ beside any phrase to save it.':'No matching phrases.')+'</div>')+'</div>'}
-function settings(){let done=completed(),records=Object.entries(state.days).sort((a,b)=>+a[0]-+b[0]);return '<div class="head"><div><h1>Your progress</h1><p>Track consistency and identify your weakest lessons.</p></div></div><div class="stats"><div class="stat"><span class="stat-label">Lessons passed</span><strong>'+done+'/45</strong></div><div class="stat"><span class="stat-label">Questions answered</span><strong>'+state.attempts+'</strong></div><div class="stat"><span class="stat-label">Day streak</span><strong>'+streak()+'</strong></div></div><div class="card"><h2>Lesson scores</h2><p>Best challenge scores are saved. Written quiz answers are included in your daily scores.</p>'+(records.length?records.map(([id,v])=>'<div class="review-item"><div><b>Tag '+id+' · '+esc(DAYS[id-1]?.title)+'</b><small>'+v.attempts+ ' attempt(s)</small></div><span class="pill">'+v.best+'%</span></div>').join(''):'<p>No attempts yet. Start today’s lesson.</p>')+'</div><div class="card" style="margin-top:15px"><h2>Study preferences</h2>'+durationBtns()+'<p>Progress is saved in this browser, not synced to an account. Export a backup before switching devices or clearing browser data.</p><div class="actions"><button class="secondary" id="export">Export progress</button><button class="quiet" id="import">Import backup</button><button class="quiet" id="reset">Reset progress</button><input type="file" accept="application/json,.json" id="import-file" class="hide"></div><div class="divider"></div><h3>What A1 means here</h3><p class="mini-note">This accelerated course introduces the main A1 topics with '+catalog.length+' vocabulary and phrase entries, daily missions and cumulative checkpoints. 10–20 minutes daily can give you a strong foundation; fluency or official A1 certification may require considerably more speaking, listening and exam practice. The site does not grade pronunciation or certify proficiency.</p></div>'}
+function settings(){let done=completed(),records=Object.entries(state.days).sort((a,b)=>+a[0]-+b[0]);return '<div class="head"><div><h1>Your progress</h1><p>Track consistency and identify your weakest lessons.</p></div></div><div class="stats"><div class="stat"><span class="stat-label">Lessons passed</span><strong>'+done+'/45</strong></div><div class="stat"><span class="stat-label">Questions answered</span><strong>'+state.attempts+'</strong></div><div class="stat"><span class="stat-label">Day streak</span><strong>'+streak()+'</strong></div></div><div class="card"><h2>Lesson scores</h2><p>Best challenge scores are saved. Written quiz answers are included in your daily scores.</p>'+(records.length?records.map(([id,v])=>'<div class="review-item"><div><b>Tag '+id+' · '+esc(DAYS[id-1]?.title)+'</b><small>'+v.attempts+ ' attempt(s)</small></div><span class="pill">'+v.best+'%</span></div>').join(''):'<p>No attempts yet. Start today’s lesson.</p>')+'</div><div class="card" style="margin-top:15px"><h2>Study preferences</h2>'+durationBtns()+'<p>Progress is saved in this browser, not synced to an account. Export a backup before switching devices or clearing browser data.</p><div class="actions"><button class="secondary" id="export">Export progress</button><button class="quiet" id="import">Import backup</button><button class="quiet" id="reset">Reset progress</button><input type="file" accept="application/json,.json" id="import-file" class="hide"></div><div class="divider"></div><h3>What A1 means here</h3><p class="mini-note">This accelerated course introduces the main A1 topics with '+catalog.length+' vocabulary and phrase entries, short real-life conversations and cumulative checkpoints. 10–20 minutes daily can give you a strong foundation; fluency or official A1 certification may require considerably more speaking, listening and exam practice. The site does not grade pronunciation or certify proficiency.</p></div>'}
 function wire(){all('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));all('[data-day]').forEach(b=>b.onclick=()=>{if(page==='quiz'&&!confirm('Leave this practice?'))return;openDay(b.dataset.day);});all('[data-duration]').forEach(b=>b.onclick=()=>{state.duration=+b.dataset.duration;save();render()});all('[data-speak]').forEach(b=>b.onclick=()=>speak(b.dataset.speak,!!b.dataset.slow));all('[data-step]').forEach(b=>b.onclick=()=>setStep(b.dataset.step));all('[data-start-quiz]').forEach(b=>b.onclick=()=>setupQuiz(current));all('[data-star]').forEach(b=>b.onclick=()=>toggleStar(b.dataset.star));all('[data-stars-list]').forEach(b=>b.onclick=()=>{bookFilter='starred';bookQuery='';go('book')});if($('#start-stars'))$('#start-stars').onclick=setupStarQuiz;
  if($('#start-practice'))$('#start-practice').onclick=()=>setupQuiz(current);if($('#start-review'))$('#start-review').onclick=()=>setupQuiz(nextDay(),true);
- if($('#toggle-trans'))$('#toggle-trans').onclick=()=>{showTranslations=!showTranslations;render()};if($('#listen-all'))$('#listen-all').onclick=()=>speak(DAYS[current-1].dialogue.map(x=>x.de).join(' … '));
+ if($('#toggle-trans'))$('#toggle-trans').onclick=()=>{showTranslations=!showTranslations;render()};if($('#toggle-roleplay'))$('#toggle-roleplay').onclick=()=>{roleplayMode=!roleplayMode;revealedReplies={};render()};all('[data-reveal-reply]').forEach(b=>b.onclick=()=>{revealedReplies[b.dataset.revealReply]=true;render()});if($('#listen-all'))$('#listen-all').onclick=()=>speak(DAYS[current-1].dialogue.map(x=>x.de).join(' … '));
 
  all('[data-option]').forEach(b=>b.onclick=()=>{if(quiz.answered)return;quiz.selected=b.dataset.option;answerNow()});all('[data-char]').forEach(b=>b.onclick=()=>{let a=$('#answer'),v=a.value,p=a.selectionStart??v.length,end=a.selectionEnd??p;quiz.typed=v.slice(0,p)+b.dataset.char+v.slice(end);a.value=quiz.typed;a.focus();a.setSelectionRange(p+1,p+1)});if($('#answer')){$('#answer').oninput=e=>quiz.typed=e.target.value;$('#answer').onkeydown=e=>{if(e.key==='Enter'&&(e.target.tagName!=='TEXTAREA'||e.ctrlKey||e.metaKey)){e.preventDefault();advance()}}}
  all('[data-word]').forEach(b=>b.onclick=()=>{quiz.ordered.push(+b.dataset.word);render()});all('[data-remove]').forEach(b=>b.onclick=()=>{quiz.ordered=quiz.ordered.filter(x=>x!==+b.dataset.remove);render()});if($('#reveal-listen'))$('#reveal-listen').onclick=()=>$('#transcript').classList.toggle('hide');
